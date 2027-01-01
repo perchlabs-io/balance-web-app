@@ -31,10 +31,6 @@
 		<ul>
 			<li><a href="/api/groupdata.json" target="_blank" rel="noreferrer">Pool Group List</a></li>
 			<li><a href="/api/mavdata.json" target="_blank" rel="noreferrer">Cardano MAV Detail</a></li>
-			<li>
-				<a href="/api/groupleverage.json" target="_blank" rel="noreferrer">Group Stake v Leverage</a
-				>
-			</li>
 		</ul>
 	</div>
 
