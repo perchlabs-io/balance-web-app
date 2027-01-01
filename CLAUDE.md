@@ -88,10 +88,15 @@ All components use runes. Do not introduce Svelte 4 syntax.
 
 ## Git workflow
 
-- Feature branches named `<initials>_dev_<MMDDYY>` (e.g. `ng_dev_070526`)
-- PR into `staging`, then PR `staging` into `main`
-- `main` is production (Vercel deploys from it)
-- Commit in small, logical steps with descriptive messages
+The canonical branch, pull-request, merge, and after-merge cleanup path lives in the Abra plugin rule `branch-path.mdc`. When a repo-specific rule conflicts with that shared path, the shared path wins. A local exception is not a conflict. Branch naming stays local. If the rule is not in context, read `~/.cursor/plugins/local/abra/rules/branch-path.mdc`. If that file is not available, do not delete any branch, and report that the shared path is not loaded.
+
+- Agents never merge. The user reviews and merges.
+- Never commit or push directly to `main` or `staging`.
+- Feature branches named `<initials>_dev_<MMDDYY>` (e.g. `ng_dev_070526`).
+- Feature pull requests go into `staging`. A `staging` into `main` pull request is the production release. Keep `staging` after that merge.
+- `main` is production (Vercel deploys from it).
+- Commit in small, logical steps with descriptive messages.
+- After the user merges a feature pull request into `staging`, confirm the merge. If the working tree is clean, check out local `staging` and run `git pull --ff-only` so it matches GitHub. Then follow the shared cleanup path in `branch-path.mdc`. Do not switch this checkout to `main` as part of that cleanup. `staging` is never deleted.
 
 Vercel builds a preview deployment for every push. Use it for browser checks.
 
