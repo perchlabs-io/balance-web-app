@@ -54,7 +54,7 @@ src/
   styles/                    Global SCSS, themes (CSS custom properties like --clr-primary)
 ```
 
-**Data flow:** most chartboards fetch live from the Balance API in `+page.server.ts`. Some data is cached in the Supabase `api` table, keyed by `api_id`: `/api/mavdataupdate` (run hourly by the Vercel cron in `vercel.json`) and `/api/groupleverageupdate` write to it, and `/api/*.json` read from it.
+**Data flow:** most chartboards fetch live from the Balance API in `+page.server.ts`. Some data is cached in the Supabase `api` table, keyed by `api_id`: `/api/mavdataupdate` (run hourly by the Vercel cron in `vercel.json`) writes to it, and `/api/*.json` read from it.
 
 **Chartboards in nav** are controlled by `chartBoards` in `lib/api/config.ts`. `stake_flow` exists but is disabled there.
 
@@ -127,7 +127,6 @@ Started July 2026, resumed November 2026. Released to production via PR #78 (mig
 - Delete the remaining commented-out `console.log` lines (the donut files are already clean).
 - `hooks.server.ts` guards `/private` and `/auth`, but neither route exists.
 - `.env` contains unused `PUBLIC_BALANCE_API_TOKEN` and `BLOB_READ_WRITE_TOKEN`. A `PUBLIC_` prefix exposes the value to the browser, so remove it if unused.
-- `/api/groupleverageupdate` isn't scheduled in `vercel.json`. Confirm whether that's intended.
 - The Decentralization chartboard's data load takes 13–18s (Balance API response time, the same on production). Consider caching it in Supabase like the MAV data.
 - `/api/views.json` is cached on the CDN for an hour (`s-maxage=3600`), so displayed view counts lag. Preview deployments share the production Supabase, so views from preview testing count.
 - Every navigation mounts the page component twice because of the layout's `{#key $page.url}` transition. Moving the layout to `$app/state` (see the `$app/stores` item below) may fix it; check that only one instance mounts.
